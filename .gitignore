@@ -1,0 +1,21 @@
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.vs/
+
+# Build outputs (never commit)
+build/
+build-native/
+showcase/*/build/
+*.exe
+*.obj
+*.pdb
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local BYOB & private research material (never commit)
+*.app/
+research-local/
