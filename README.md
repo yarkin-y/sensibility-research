@@ -4,8 +4,7 @@
 
 ### Native Windows x64 Interoperability for Logic Pro via Binary Bridging, AOT ARM64 Recompilation & Formal Verification
 
-![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)
-![MASM64](https://img.shields.io/badge/assembly-MASM64-6E4C13)
+![C++20 / MASM64](https://img.shields.io/badge/C%2B%2B20%20%2F%20MASM64-00599C?logo=cplusplus&logoColor=white)
 ![Z3 + Unicorn](https://img.shields.io/badge/verified-Z3%20%2B%20Unicorn-1B365D)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?logo=windows&logoColor=white)
 ![Status](https://img.shields.io/badge/status-Phase%205%20of%207%20Complete-2A7B88)
@@ -106,8 +105,8 @@ Hand-written MASM64 thunks bridging macOS System V AMD64 and Windows x64 calling
 **Build & run the C++20/MASM64 samples** (Windows x64, Visual Studio 2022+ C++ Build Tools, CMake, Ninja):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .uild.ps1
-.\macho-triageuild\macho-triage.exe "C:\path	o\TargetBundle.app"
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+.\macho-triage\build\macho-triage.exe "C:\path\to\TargetBundle.app"
 ```
 
 ## Skills Demonstrated
