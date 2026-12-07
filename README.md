@@ -1,18 +1,18 @@
-<div align="center">
+&lt;div align=&quot;center&quot;&gt;
 
 # Sensibility
 
 ### Native Windows x64 Interoperability for Logic Pro via Binary Bridging, AOT ARM64 Recompilation & Formal Verification
 
-![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)
-![MASM64](https://img.shields.io/badge/asm-MASM64-6E4C13)
-![Z3 + Unicorn](https://img.shields.io/badge/verified-Z3%20%2B%20Unicorn-1B365D)
-![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?logo=windows&logoColor=white)
-![Status](https://img.shields.io/badge/status-Phase%205%20of%207%20Complete-2A7B88)
 
-**[Read the Technical Research Report (PDF, 7 pages)](Sensibility_Research_Paper.pdf)**
 
-</div>
+
+
+
+
+**[Read the Technical Research Report (PDF, 7 pages)](https://www.google.com/search?q=./Sensibility_Research_Paper.pdf)**
+
+&lt;/div&gt;
 
 ---
 
@@ -47,7 +47,7 @@ All **3/3 CTest suites** and **31/31 verification groups** pass in both `Release
 
 ## Architecture
 
-![Sensibility three-tier hybrid architecture](docs/figures/fig1_architecture.png)
+
 
 | Tier | Technique | Status |
 | --- | --- | --- |
@@ -57,11 +57,11 @@ All **3/3 CTest suites** and **31/31 verification groups** pass in both `Release
 
 ### Phase 5 Formal Verification & Coverage
 
-![AArch64 decode coverage and Z3 formal proof distribution](docs/figures/fig3_recomp_verification.png)
+
 
 ## Roadmap
 
-![Sensibility seven-phase engineering roadmap](docs/figures/fig4_roadmap.png)
+
 
 | Phase | Scope | Status |
 | --- | --- | --- |
@@ -77,16 +77,14 @@ All **3/3 CTest suites** and **31/31 verification groups** pass in both `Release
 
 ```text
 sensibility-research/
-├── paper/
-│   └── Sensibility_Research_Paper.pdf       # Full 7-page technical research report
-├── docs/figures/                            # Architecture, triage, verification & roadmap charts
-├── showcase/
-│   ├── macho-triage/                        # Standalone C++20 Mach-O / Universal binary analyzer
-│   ├── abi-thunks/                          # Hand-written MASM64 System V <-> MS x64 ABI bridge + self-test
-│   ├── build.ps1                            # Builds and runs both native Windows C++20/MASM64 samples
-│   └── verification/
-│       ├── verify_phase5_z3.py              # Z3 5.5.0 QF_BVFP formal proof runner (938/938 unsat)
-│       └── verify_phase5_unicorn.py         # Independent Unicorn/QEMU AArch64 0-ULP trace oracle
+├── Sensibility_Research_Paper.pdf     # Full 7-page technical research report
+├── docs/figures/                      # Architecture, triage, verification & roadmap charts
+├── macho-triage/                      # Standalone C++20 Mach-O / Universal binary analyzer
+├── abi-thunks/                        # Hand-written MASM64 System V <-> MS x64 ABI bridge + self-test
+├── verification/
+│   ├── verify_phase5_z3.py            # Z3 5.5.0 QF_BVFP formal proof runner (938/938 unsat)
+│   └── verify_phase5_unicorn.py       # Independent Unicorn/QEMU AArch64 0-ULP trace oracle
+├── build.ps1                          # Builds and runs both native Windows C++20/MASM64 samples
 ├── LICENSE
 └── README.md
 ```
@@ -95,21 +93,21 @@ sensibility-research/
 
 All code samples below are extracted cleanly from the private repository and contain **zero Apple binaries or proprietary data**.
 
-### [`showcase/macho-triage`](macho-triage) — Dependency-Free Mach-O / FAT Analyzer (C++20)
+### [macho-triage](https://www.google.com/search?q=./macho-triage) — Dependency-Free Mach-O / FAT Analyzer (C++20)
 Parses Universal (`FAT`) and 64-bit Mach-O headers, load commands, segments/sections, ULEB128 `LC_FUNCTION_STARTS`, chained fixups, export tries, Objective-C/Swift metadata, and `@rpath` dependency edges, automatically classifying binaries into migration tiers and quarantining licensing/telemetry modules.
 
-### [`showcase/abi-thunks`](abi-thunks) — System V AMD64 ↔ Microsoft x64 ABI Bridge (MASM64 + C++)
+### [abi-thunks](https://www.google.com/search?q=./abi-thunks) — System V AMD64 ↔ Microsoft x64 ABI Bridge (MASM64 + C++)
 Hand-written MASM64 thunks bridging macOS System V AMD64 and Windows x64 calling conventions—preserving callee-saved `XMM6–XMM15` and `MXCSR`, aligning stacks, implementing `___chkstk_darwin`, and exercising a full round-trip JIT-emitted import thunk self-test.
 
-### [`showcase/verification`](verification) — Phase 5 Formal SMT & AArch64 Emulator Oracles (Python)
+### [verification](https://www.google.com/search?q=./verification) — Phase 5 Formal SMT & AArch64 Emulator Oracles (Python)
 - `verify_phase5_z3.py`: Runs `z3-solver` over generated `QF_BVFP` SMT-LIB 2.6 obligations (`18` universal SSE2 vector lowering theorems + `920` binary pure-block slices = `938/938 unsat`).
 - `verify_phase5_unicorn.py`: Independent Unicorn/QEMU AArch64 (`2.1.4`) Mach-O emulator replaying all `10` lifted subsystem groups at `0`-ULP bitwise parity.
 
 **Build & run the C++20/MASM64 samples** (Windows x64, Visual Studio 2022+ C++ Build Tools, CMake, Ninja):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\showcaseuild.ps1
-.\showcase\macho-triageuild\macho-triage.exe "C:\path	o\Any.app"
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+.\macho-triage\build\macho-triage.exe "C:\path\to\TargetBundle.app"
 ```
 
 ## Skills Demonstrated
@@ -131,4 +129,4 @@ Sensibility is an independent interoperability research project and is **not aff
 
 **yarkin-y** · [github.com/yarkin-y](https://github.com/yarkin-y)
 
-Copyright © 2026 yarkin-y. All rights reserved. See [LICENSE](LICENSE).
+Copyright © 2026 yarkin-y. All rights reserved. See [LICENSE](https://www.google.com/search?q=./LICENSE).
