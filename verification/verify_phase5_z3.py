@@ -305,6 +305,8 @@ def main() -> int:
     parser.add_argument("--build-dir", type=Path, default=None)
     parser.add_argument("--recomp-exe", type=Path, default=None)
     parser.add_argument("--json-out", type=Path, default=None)
+    parser.add_argument("--theorems-only", action="store_true",
+                        help="Verify universal x86_64 SSE2 vs ARMv8-A Z3 theorems only (no BYOB binaries required).")
     args = parser.parse_args()
 
     repo_root = args.repo_root.resolve()
@@ -347,7 +349,7 @@ def main() -> int:
         })
 
     # 2. Lifted Binary Closure Pure-Block Fuzz + SMT2 Emission + Z3 Verification
-    targets = [
+    targets = [] if args.theorems_only else [
         (
             "macore_subsystems",
             app_root / "Contents" / "Frameworks" / "MACore.framework" / "Versions" / "A" / "MACore",

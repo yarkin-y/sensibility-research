@@ -1,5 +1,6 @@
-# Builds both showcase samples with the Visual Studio x64 toolchain (MSVC + ml64) and runs them.
-#   powershell -ExecutionPolicy Bypass -File .\showcase\build.ps1
+# Builds all four native C++20/MASM64 showcase samples with Visual Studio x64 (MSVC + ml64)
+# and executes their built-in self-tests.
+#   powershell -ExecutionPolicy Bypass -File .\build.ps1
 $ErrorActionPreference = "Stop"
 
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -12,7 +13,7 @@ if (!$vsPath) {
 if (!$vsPath) { throw "Visual Studio x64 C++ Build Tools not found." }
 $vsDevCmd = Join-Path $vsPath "Common7\Tools\VsDevCmd.bat"
 
-foreach ($sample in "macho-triage", "abi-thunks") {
+foreach ($sample in "macho-triage", "abi-thunks", "a64-decoder", "bplist") {
     $src = Join-Path $PSScriptRoot $sample
     $bld = Join-Path $src "build"
     if (Test-Path $bld) { Remove-Item -Recurse -Force $bld }
@@ -22,6 +23,17 @@ foreach ($sample in "macho-triage", "abi-thunks") {
     if ($LASTEXITCODE -ne 0) { throw "Build failed for $sample" }
 }
 
+Write-Host "`n--- Running abi-thunks MASM64 self-test ---"
 & (Join-Path $PSScriptRoot "abi-thunks\build\abi-thunk-selftest.exe")
 if ($LASTEXITCODE -ne 0) { throw "ABI thunk self-test failed" }
-Write-Host "`nmacho-triage built: $(Join-Path $PSScriptRoot 'macho-triage\build\macho-triage.exe')"
+
+Write-Host "`n--- Running a64-decoder self-test ---"
+& (Join-Path $PSScriptRoot "a64-decoder\build\a64-decoder.exe") --selftest
+if ($LASTEXITCODE -ne 0) { throw "a64-decoder self-test failed" }
+
+Write-Host "`n--- Running bplist self-test ---"
+& (Join-Path $PSScriptRoot "bplist\build\bplist-tool.exe") --selftest
+if ($LASTEXITCODE -ne 0) { throw "bplist self-test failed" }
+
+Write-Host "`nAll 4 native samples built and self-tests passed."
+Write-Host "  macho-triage: $(Join-Path $PSScriptRoot 'macho-triage\build\macho-triage.exe')"

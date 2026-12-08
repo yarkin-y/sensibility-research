@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  windows-native:
+    name: Build & Test C++20 / MASM64 Samples (Windows x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure MSVC x64 developer environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build all 4 native samples (MSVC + ml64 + Ninja)
+        shell: pwsh
+        run: |
+          foreach ($sample in "macho-triage", "abi-thunks", "a64-decoder", "bplist") {
+            cmake -S $sample -B "$sample/build" -G Ninja -DCMAKE_BUILD_TYPE=Release
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            cmake --build "$sample/build"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run MASM64 ABI thunk self-test
+        shell: pwsh
+        run: .\abi-thunks\build\abi-thunk-selftest.exe
+
+      - name: Run AArch64 decoder & NEON semantic self-test
+        shell: pwsh
+        run: .\a64-decoder\build\a64-decoder.exe --selftest
+
+      - name: Run Apple bplist00 parser self-test
+        shell: pwsh
+        run: .\bplist\build\bplist-tool.exe --selftest
+
+  formal-verification:
+    name: Z3 QF_BVFP Universal Equivalence Proofs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Z3 solver
+        run: pip install z3-solver
+
+      - name: Prove universal x86_64 SSE2 <-> ARMv8-A IEEE-754 theorems
+        run: python verification/verify_phase5_z3.py --theorems-only --json-out z3_ci_report.json
